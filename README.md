@@ -110,7 +110,7 @@ Authentication is cookie-based and handled in three layers: the route handlers i
 
 | Route class     | Routes                                                    | Behaviour                                                       |
 | --------------- | --------------------------------------------------------- | --------------------------------------------------------------- |
-| Public page     | `/`, `/password-change`, `/robots.txt`                    | Passed through without a session                                |
+| Public page     | `/`, `/password-change`, `/email-change`, `/robots.txt`  | Passed through without a session                                |
 | Auth page       | `/login`                                                  | Signed-in users are redirected to `/dashboard`; everyone else continues |
 | Protected page  | Everything else, including `/dashboard`, `/accounts`, `/settings` | No valid session redirects to `/login`                   |
 | API routes      | `/api/**`                                                 | Excluded from the proxy; protected handlers enforce the session |
@@ -132,8 +132,8 @@ The login page also passes through when it carries `?isPasswordResetFail=true`, 
 
 1. `POST /api/auth/email-change` with `{ "newEmail": "...", "currentPassword": "..." }` requires a session. It verifies the current password, checks that the new address is not taken, and stores `pending_email`, a hashed token and a **10-minute** expiry on the user row.
 2. A confirmation link is sent to the **new** address: `/api/auth/email-change/confirm?token=...`.
-3. The confirm route applies the change in a transaction, clears the pending fields, sends a notice to the old address, and redirects to `/settings?emailChangeSuccess=true` (or `false`).
-4. The settings page reads that flag, shows a one-time banner, and removes it from the URL.
+3. The confirm route applies the change in a transaction, clears the pending fields, sends a notice to the old address, and redirects to `/email-change?emailChangeSuccess=true` (or `false`).
+4. The public `/email-change` page reads that flag and shows the result. It doesn't require a session, so users coming from the Expo app can see it. Starting a change still requires a web session.
 
 ### Security notes
 
@@ -328,6 +328,7 @@ Tests live next to the code as `*.test.ts` files. There is currently no `test` n
 │   ├── accounts/               # /accounts and /accounts/[accountId]
 │   ├── categories/             # /categories
 │   ├── dashboard/              # /dashboard (protected dashboard)
+│   ├── email-change/           # /email-change (public result screen)
 │   ├── expenses/               # /expenses
 │   ├── incomes/                # /incomes
 │   ├── login/                  # /login
@@ -393,7 +394,7 @@ All endpoints accept and return JSON unless noted. Dates use `YYYY-MM-DD`; times
 | `GET`  | `/api/auth/password-change/confirm`| Validate a reset link and redirect to `/password-change`           |
 | `POST` | `/api/auth/password-reset/change`  | Set a new password from a reset token                              |
 | `POST` | `/api/auth/email-change`           | Request an email change (requires the current password)            |
-| `GET`  | `/api/auth/email-change/confirm`   | Confirm an email change and redirect to `/settings`                |
+| `GET`  | `/api/auth/email-change/confirm`   | Confirm an email change and redirect to `/email-change`            |
 
 ### Money data
 

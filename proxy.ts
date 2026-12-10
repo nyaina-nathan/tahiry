@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyToken } from "./services/jwt.service";
 
-const PUBLIC_PAGE_ROUTES = ["/", "/password-change", "/robots.txt"];
+const PUBLIC_PAGE_ROUTES = [
+  "/",
+  "/password-change",
+  "/email-change",
+  "/robots.txt",
+];
 
 export default async function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname;
