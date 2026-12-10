@@ -205,10 +205,10 @@ paths:
             type: string
       responses:
         '303':
-          description: Redirects to the settings page. `emailChangeSuccess=true` indicates confirmation succeeded; `false` indicates an invalid, expired, or otherwise unsuccessful confirmation.
+          description: Redirects to the public email change result page. `emailChangeSuccess=true` indicates confirmation succeeded; `false` indicates an invalid, expired, or otherwise unsuccessful confirmation.
           headers:
             Location:
-              description: Settings page URL with the `emailChangeSuccess` query parameter.
+              description: Email change result page URL (`/email-change`) with the `emailChangeSuccess` query parameter.
               schema:
                 type: string
         '429':

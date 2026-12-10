@@ -7,20 +7,20 @@ import { NextResponse } from "next/server";
 export const GET = withRateLimit(
   "auth.emailConfirm",
   async (request: NextRequest) => {
-    const settingsUrl = new URL("/settings", request.url);
+    const resultUrl = new URL("/email-change", request.url);
 
     try {
       await confirmEmailChange(request.nextUrl.searchParams.get("token"));
-      settingsUrl.searchParams.set("emailChangeSuccess", "true");
+      resultUrl.searchParams.set("emailChangeSuccess", "true");
     } catch (error) {
       if (!(error instanceof AppError)) {
         console.error("Email change confirmation failed", error);
       }
 
-      settingsUrl.searchParams.set("emailChangeSuccess", "false");
+      resultUrl.searchParams.set("emailChangeSuccess", "false");
     }
 
-    const response = NextResponse.redirect(settingsUrl, 303);
+    const response = NextResponse.redirect(resultUrl, 303);
     response.headers.set("Cache-Control", "no-store");
     response.headers.set("Referrer-Policy", "no-referrer");
     return response;
