@@ -1,3 +1,4 @@
+import { AuthGate } from "@/features/auth/components/auth-gate";
 import { AccountDetailPage } from "@/features/accounts/components/account-detail-page";
 
 type AccountDetailRouteProps = {
@@ -9,5 +10,9 @@ export default async function AccountDetailRoute({
 }: AccountDetailRouteProps) {
   const { accountId } = await params;
 
-  return <AccountDetailPage accountId={accountId} />;
+  return (
+    <AuthGate requireAuth>
+      <AccountDetailPage accountId={accountId} />
+    </AuthGate>
+  );
 }

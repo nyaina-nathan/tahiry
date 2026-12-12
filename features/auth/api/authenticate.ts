@@ -1,5 +1,7 @@
+import { apiFetch, storeToken } from "@/libs/api-client";
 import type {
   ApiErrorResponse,
+  AuthResponse,
   CredentialsAuthMode,
   AuthPayload,
 } from "@/features/auth/types";
@@ -10,7 +12,7 @@ export async function authenticate(
   mode: CredentialsAuthMode,
   payload: AuthPayload,
 ) {
-  const response = await fetch(
+  const response = await apiFetch(
     mode === "register" ? "/api/auth/register" : "/api/auth/login",
     {
       method: "POST",
@@ -26,4 +28,8 @@ export async function authenticate(
 
     throw new Error(data?.error?.message ?? FALLBACK_ERROR);
   }
+
+  const data = (await response.json()) as AuthResponse;
+
+  storeToken(data.token);
 }

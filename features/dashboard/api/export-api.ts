@@ -1,3 +1,4 @@
+import { apiFetch } from "@/libs/api-client";
 type ExportDateRange = {
   from?: string;
   to?: string;
@@ -20,7 +21,7 @@ async function getErrorMessage(response: Response): Promise<string> {
 export async function downloadMoneyMovementsExport(
   dateRange: ExportDateRange,
 ): Promise<void> {
-  const response = await fetch("/api/exports", {
+  const response = await apiFetch("/api/exports", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

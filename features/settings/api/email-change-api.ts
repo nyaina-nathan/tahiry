@@ -1,3 +1,4 @@
+import { apiFetch } from "@/libs/api-client";
 export type EmailChangeRequest = {
   newEmail: string;
   currentPassword: string;
@@ -23,7 +24,7 @@ async function getErrorMessage(
 export async function requestEmailChange(
   payload: EmailChangeRequest,
 ): Promise<void> {
-  const response = await fetch("/api/auth/email-change", {
+  const response = await apiFetch("/api/auth/email-change", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),

@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch, clearStoredToken } from "@/libs/api-client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
@@ -101,7 +102,7 @@ export function AppHeader({ links = [] }: AppHeaderProps) {
 
     async function loadProfile() {
       try {
-        const response = await fetch("/api/auth/me");
+        const response = await apiFetch("/api/auth/me");
         if (!response.ok) {
           return;
         }
@@ -194,12 +195,13 @@ export function AppHeader({ links = [] }: AppHeaderProps) {
     setLogoutError("");
 
     try {
-      const response = await fetch("/api/auth/logout", { method: "POST" });
+      const response = await apiFetch("/api/auth/logout", { method: "POST" });
 
       if (!response.ok) {
         throw new Error(SIGN_OUT_ERROR);
       }
 
+      clearStoredToken();
       router.replace("/login");
     } catch {
       setLogoutError(SIGN_OUT_ERROR);

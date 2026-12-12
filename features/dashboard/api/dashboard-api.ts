@@ -1,3 +1,4 @@
+import { apiFetch } from "@/libs/api-client";
 import type { Category } from "@/types/category.types";
 import type { Account } from "@/types/account.types";
 import type { Balance } from "@/types/balance.types";
@@ -34,7 +35,7 @@ async function getErrorMessage(response: Response, fallback: string) {
 }
 
 async function fetchJson<T>(url: string, fallback: string) {
-  const response = await fetch(url);
+  const response = await apiFetch(url);
 
   if (!response.ok) {
     throw new Error(await getErrorMessage(response, fallback));
@@ -257,7 +258,7 @@ export async function saveMoneyMovement(
   id: string | null,
   payload: MovementInput,
 ) {
-  const response = await fetch(
+  const response = await apiFetch(
     id ? `/api/money-movements/${id}` : "/api/money-movements",
     {
       method: id ? "PATCH" : "POST",
@@ -279,7 +280,7 @@ export async function saveMoneyMovement(
 }
 
 export async function deleteMoneyMovement(id: string) {
-  const response = await fetch(`/api/money-movements/${id}`, {
+  const response = await apiFetch(`/api/money-movements/${id}`, {
     method: "DELETE",
   });
 
