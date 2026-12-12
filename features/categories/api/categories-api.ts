@@ -1,3 +1,4 @@
+import { apiFetch } from "@/libs/api-client";
 import type {
   Category,
   CategoryInput,
@@ -25,7 +26,7 @@ async function getErrorMessage(response: Response, fallback: string) {
 }
 
 export async function fetchCategories() {
-  const response = await fetch("/api/categories");
+  const response = await apiFetch("/api/categories");
 
   if (!response.ok) {
     throw new Error(
@@ -37,7 +38,7 @@ export async function fetchCategories() {
 }
 
 export async function createCategory(payload: CategoryInput) {
-  const response = await fetch("/api/categories", {
+  const response = await apiFetch("/api/categories", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -53,7 +54,7 @@ export async function createCategory(payload: CategoryInput) {
 }
 
 export async function updateCategory(id: string, payload: CategoryPatch) {
-  const response = await fetch(`/api/categories/${id}`, {
+  const response = await apiFetch(`/api/categories/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -69,7 +70,7 @@ export async function updateCategory(id: string, payload: CategoryPatch) {
 }
 
 export async function deleteCategory(id: string) {
-  const response = await fetch(`/api/categories/${id}`, {
+  const response = await apiFetch(`/api/categories/${id}`, {
     method: "DELETE",
   });
 

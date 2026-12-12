@@ -17,7 +17,6 @@ function getDatabaseUrl(): string {
 }
 
 process.env.DATABASE_URL = getDatabaseUrl();
-process.env.JWT_SECRET = "integration-test-jwt-secret";
 process.env.APP_URL = "http://localhost:3000";
 process.env.RESEND_API_KEY = "re_integration_test";
 process.env.EMAIL_FROM = "noreply@example.com";

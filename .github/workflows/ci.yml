@@ -62,7 +62,7 @@ jobs:
     timeout-minutes: 15
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/tahiry
-      JWT_SECRET: ci-only-jwt-secret
+      NEXT_PUBLIC_API_URL: https://tahiry-nest.onrender.com
       APP_URL: https://example.com
       RESEND_API_KEY: re_ci_placeholder
       EMAIL_FROM: noreply@example.com

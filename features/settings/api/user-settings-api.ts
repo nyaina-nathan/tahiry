@@ -1,3 +1,4 @@
+import { apiFetch } from "@/libs/api-client";
 import type { CurrentUser, UserPatch } from "@/types/user.types";
 
 type ApiErrorResponse = {
@@ -18,7 +19,7 @@ async function getErrorMessage(
 }
 
 export async function fetchCurrentUser(): Promise<CurrentUser> {
-  const response = await fetch("/api/auth/me");
+  const response = await apiFetch("/api/auth/me");
 
   if (!response.ok) {
     throw new Error(
@@ -32,7 +33,7 @@ export async function fetchCurrentUser(): Promise<CurrentUser> {
 export async function updateCurrentUser(
   payload: UserPatch,
 ): Promise<CurrentUser> {
-  const response = await fetch("/api/auth/me", {
+  const response = await apiFetch("/api/auth/me", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),

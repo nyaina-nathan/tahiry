@@ -18,3 +18,14 @@ export type RegisterPayload = LoginPayload & {
 };
 
 export type AuthPayload = LoginPayload | RegisterPayload;
+
+export type AuthResponse = {
+  user: {
+    id: string;
+    username: string;
+    email: string;
+    currency: string;
+    created_at: string | null;
+  };
+  token: string;
+};

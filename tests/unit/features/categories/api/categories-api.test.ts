@@ -64,7 +64,10 @@ describe("fetchCategories", () => {
       makeCategory("Food", "1", "EXPENSE"),
       makeCategory("Salary", "2", "INCOME"),
     ]);
-    expect(fetchMock).toHaveBeenCalledWith("/api/categories");
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/categories",
+      expect.objectContaining({ headers: expect.any(Headers) }),
+    );
   });
 
   it("surfaces the API error message", async () => {

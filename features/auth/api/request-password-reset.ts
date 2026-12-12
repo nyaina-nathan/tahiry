@@ -1,9 +1,10 @@
+import { apiFetch } from "@/libs/api-client";
 import type { ApiErrorResponse } from "@/features/auth/types";
 
 const FALLBACK_ERROR = "We could not submit that password reset request.";
 
 export async function requestPasswordReset(email: string): Promise<void> {
-  const response = await fetch("/api/auth/password-reset", {
+  const response = await apiFetch("/api/auth/password-reset", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email }),

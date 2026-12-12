@@ -1,3 +1,4 @@
+import { apiFetch } from "@/libs/api-client";
 import type { Account } from "@/types/account.types";
 import type { AccountInput } from "@/types/account.types";
 import type { Balance } from "@/types/balance.types";
@@ -32,7 +33,7 @@ export type AccountsWorkspace = {
 };
 
 export async function fetchAccounts(): Promise<Account[]> {
-  const response = await fetch("/api/accounts");
+  const response = await apiFetch("/api/accounts");
 
   if (!response.ok) {
     throw new Error(
@@ -44,7 +45,7 @@ export async function fetchAccounts(): Promise<Account[]> {
 }
 
 export async function createAccount(payload: AccountInput) {
-  const response = await fetch("/api/accounts", {
+  const response = await apiFetch("/api/accounts", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -62,7 +63,7 @@ export async function createAccount(payload: AccountInput) {
 export async function createTransfer(
   payload: TransferInput,
 ): Promise<MoneyMovement> {
-  const response = await fetch("/api/transfer", {
+  const response = await apiFetch("/api/transfer", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -81,7 +82,7 @@ export async function fetchAccountsWorkspace(): Promise<AccountsWorkspace> {
   const [accounts, balance, currentUser] = await Promise.all([
     fetchAccounts(),
     (async () => {
-      const response = await fetch("/api/balance");
+      const response = await apiFetch("/api/balance");
 
       if (!response.ok) {
         throw new Error(
@@ -92,7 +93,7 @@ export async function fetchAccountsWorkspace(): Promise<AccountsWorkspace> {
       return (await response.json()) as Balance;
     })(),
     (async () => {
-      const response = await fetch("/api/auth/me");
+      const response = await apiFetch("/api/auth/me");
 
       if (!response.ok) {
         throw new Error(
